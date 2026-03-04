@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Profesional Gratuita · Emprendedores</title>
+    <!-- Bootstrap 5 CSS (opcional, para la cuadrícula) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- HERO CON PARALLAX -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Página web <span>gratuita</span> para emprendedores</h1>
+            <p>Selecciono solo 5 proyectos al mes. Da el primer paso hacia tu presencia digital.</p>
+            <div class="hero-buttons">
+                <a href="#form" class="btn-primary">Aplicar ahora</a>
+                <a href="#portfolio" class="btn-outline">Ver trabajos</a>
+            </div>
+        </div>
+        <div class="particles"></div>
+    </section>
+
+    <main class="container">
+        <!-- INTRO con advertencia de tiempo -->
+        <div class="intro" id="form">
+            <h2>Completá el formulario</h2>
+            <p>Este formulario es para emprendedores que desean su primera página web profesional.<br>
+                <strong>Te tomará unos minutos, pero es necesario para ofrecerte un resultado de calidad.</strong><br>
+                Seleccionaré hasta 5 proyectos. Si resultás elegido, me comunicaré con vos a la brevedad.
+            </p>
+        </div>
+
+        <!-- FORMULARIO con imagen fija (parallax mejorado) -->
+        <div class="form-parallax">
+            <div class="form-container">
+                <form id="appForm">
+                    <!-- 1. Información básica -->
+                    <fieldset>
+                        <legend>Información básica</legend>
+                        <div class="form-group">
+                            <label>Nombre y apellido <span class="required-asterisk">*</span></label>
+                            <input type="text" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre del emprendimiento <span class="required-asterisk">*</span></label>
+                            <input type="text" name="emprendimiento" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email de contacto <span class="required-asterisk">*</span></label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp / Teléfono <span class="required-asterisk">*</span></label>
+                            <input type="tel" name="telefono" required>
+                        </div>
+                    </fieldset>
+
+                    <!-- 2. Sobre tu emprendimiento -->
+                    <fieldset>
+                        <legend>Sobre tu emprendimiento</legend>
+                        <div class="form-group">
+                            <label>¿A qué se dedica tu emprendimiento? <span class="required-asterisk">*</span></label>
+                            <textarea name="dedicacion" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Hace cuánto tiempo está activo? <span class="required-asterisk">*</span></label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="tiempoActivo" value="menos3" required> Menos de 3
+                                    meses</label>
+                                <label><input type="radio" name="tiempoActivo" value="3a12"> Entre 3 y 12 meses</label>
+                                <label><input type="radio" name="tiempoActivo" value="mas1"> Más de 1 año</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Ya estás vendiendo o ofreciendo tus servicios? <span
+                                    class="required-asterisk">*</span></label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="vendiendo" value="si" required> Sí</label>
+                                <label><input type="radio" name="vendiendo" value="no"> No, estoy empezando</label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- 3. Presencia digital actual -->
+                    <fieldset>
+                        <legend>Presencia digital actual</legend>
+                        <div class="form-group">
+                            <label>¿Tenés redes sociales activas? (Instagram, Facebook, etc.)</label>
+                            <input type="url" name="redes" placeholder="Pegá los links (separados por coma)">
+                            <div class="helper-text">Podés dejar vacío si no tenés.</div>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Tenés página web actualmente?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="hasWebsite" value="no" checked> No</label>
+                                <label><input type="radio" name="hasWebsite" value="yes"> Sí (link)</label>
+                            </div>
+                            <div id="websiteLinkGroup" class="conditional" style="display: none;">
+                                <label for="websiteLink">Link de tu web:</label>
+                                <input type="url" id="websiteLink" name="websiteLink" placeholder="https://...">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- 4. Objetivo de la página web -->
+                    <fieldset>
+                        <legend>Objetivo de la página web</legend>
+                        <div class="form-group">
+                            <label>¿Para qué querés la página web? (podés marcar más de una)</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="objetivo" value="mostrar"> Mostrar mis
+                                    servicios</label>
+                                <label><input type="checkbox" name="objetivo" value="consultas"> Generar más
+                                    consultas</label>
+                                <label><input type="checkbox" name="objetivo" value="confianza"> Dar confianza a mis
+                                    clientes</label>
+                                <label><input type="checkbox" name="objetivo" value="google"> Tener presencia en
+                                    Google</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Qué te gustaría que haga un cliente cuando entra a tu web?</label>
+                            <textarea name="accionCliente"
+                                placeholder="Ej: contactarme por WhatsApp, conocer mis servicios, etc."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- 5. Alcance del proyecto (obligatorio) -->
+                    <fieldset>
+                        <legend>Alcance del proyecto <span class="required-asterisk">*</span></legend>
+                        <div class="form-group">
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="incluye" value="si" required>
+                                <span>Confirmo que entiendo que la página web incluye: Una sola página · Diseño simple y
+                                    profesional · Adaptada a celular (responsive) · Sin costo.</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="noIncluye" value="si" required>
+                                <span>Confirmo que la página web NO incluye: Tienda online / e-commerce · Sistemas
+                                    personalizados · Back-end · Cambios ilimitados · Hosting pago o dominio.</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- 6. Compromiso del emprendedor -->
+                    <fieldset>
+                        <legend>Compromiso del emprendedor</legend>
+                        <div class="form-group">
+                            <label>¿Podés entregar el contenido básico? (textos, logo, imágenes) <span
+                                    class="required-asterisk">*</span></label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="entregaContenido" value="si" required> Sí</label>
+                                <label><input type="radio" name="entregaContenido" value="no"> No (entiendo que sin
+                                    contenido no se puede avanzar)</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Estás dispuesto/a a responder mensajes y feedback en tiempo y forma?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="feedback" value="si"> Sí</label>
+                                <label><input type="radio" name="feedback" value="no"> No</label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- 7. Acuerdo final -->
+                    <fieldset>
+                        <legend>Acuerdo final</legend>
+                        <div class="form-group">
+                            <label class="checkbox-group">
+                                <input type="checkbox" name="acepto" value="si" required>
+                                <span>Acepto que: El proyecto puede ser mostrado en el portfolio del desarrollador · El
+                                    sitio puede llevar un pequeño crédito en el footer · La selección no está
+                                    garantizada.</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- 8. Mensaje final -->
+                    <fieldset>
+                        <legend>Mensaje final</legend>
+                        <div class="form-group">
+                            <label>Contame en pocas líneas por qué debería elegir tu emprendimiento <span
+                                    class="required-asterisk">*</span></label>
+                            <textarea name="razon" required></textarea>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">Enviar solicitud</button>
+                    <p class="helper-text" style="text-align:center; margin-top:1rem;">Todos los campos marcados con
+                        <span class="required-asterisk">*</span> son obligatorios.</p>
+                </form>
+            </div>
+        </div>
+
+        <!-- MENSAJE DE CONFIRMACIÓN (oculto inicialmente) -->
+        <div id="confirmationMessage" class="confirmation hidden">
+            <p>Gracias por completar el formulario.</p>
+            <p>Revisaré tu solicitud y, si quedás seleccionado, me comunicaré con vos en los próximos días.</p>
+        </div>
+
+        <!-- SECCIÓN DE PORTFOLIO / GALERÍA -->
+        <section class="portfolio" id="portfolio">
+            <h2>Proyectos recientes</h2>
+            <div class="portfolio-grid">
+                <!-- Tarjeta 1 -->
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/1015/600/400" alt="Natura Herbolaria" loading="lazy">
+                    <div class="project-info">
+                        <h3>Natura Herbolaria</h3>
+                        <p>Landing page para emprendimiento de té y hierbas.</p>
+                        <a href="#" class="project-link">Ver proyecto →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/1018/600/400" alt="Mecánica Rápida" loading="lazy">
+                    <div class="project-info">
+                        <h3>Mecánica Rápida</h3>
+                        <p>Web de servicios mecánicos con contacto directo.</p>
+                        <a href="#" class="project-link">Ver proyecto →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/1043/600/400" alt="Dulce Tentación" loading="lazy">
+                    <div class="project-info">
+                        <h3>Dulce Tentación</h3>
+                        <p>Pastelería artesanal · muestra de productos.</p>
+                        <a href="#" class="project-link">Ver proyecto →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 4 -->
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/102/600/400" alt="FotoEstudio LM" loading="lazy">
+                    <div class="project-info">
+                        <h3>FotoEstudio LM</h3>
+                        <p>Portfolio de fotografía profesional.</p>
+                        <a href="#" class="project-link">Ver proyecto →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 5 -->
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/1047/600/400" alt="Yoga & Bienestar" loading="lazy">
+                    <div class="project-info">
+                        <h3>Yoga & Bienestar</h3>
+                        <p>Web para clases de yoga y meditación.</p>
+                        <a href="#" class="project-link">Ver proyecto →</a>
+                    </div>
+                </div>
+                <!-- Tarjeta 6 -->
+                <div class="project-card">
+                    <img src="https://picsum.photos/id/106/600/400" alt="Taller Móvil" loading="lazy">
+                    <div class="project-info">
+                        <h3>Taller Móvil</h3>
+                        <p>Servicio de reparaciones a domicilio.</p>
+                        <a href="#" class="project-link">Ver proyecto →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 · Desarrollado por <a href="https://kevinluna.dev" target="_blank" rel="noopener">Kevin Luna</a> · <a
+                href="#form">Aplicar al formulario</a></p>
+    </footer>
+
+    <!-- Bootstrap JS (opcional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Script personalizado -->
+    <script src="script.js"></script>
+</body>
+
+</html>
