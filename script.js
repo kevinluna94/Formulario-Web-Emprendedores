@@ -22,18 +22,6 @@ window.addEventListener('load', () => {
         ease: 'power2.out'
     });
 
-    // Parallax effect for form background
-    gsap.to('.form-parallax', {
-        backgroundPosition: '50% 100%',
-        ease: 'none',
-        scrollTrigger: {
-            trigger: '.form-parallax',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-        }
-    });
-
     gsap.from('.portfolio h2', {
         scrollTrigger: { trigger: '.portfolio', start: 'top 85%' },
         opacity: 0,
